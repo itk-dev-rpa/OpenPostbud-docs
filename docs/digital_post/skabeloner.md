@@ -18,7 +18,7 @@ hvor en værdi indsættes i stedet for en pladsholder.
 
 Pladsholdere defineres ved hjælp af dobbelte "tuborgklammer" (akkolader), således:
 {% raw %}
-`Kære {{ borger-navn }}, du modtager dette brev...`
+`Kære {{ borger_navn }}, du modtager dette brev...`
 {% endraw %}
 
 **Bemærk** mellemrummene mellem tuborgklammerne og pladsholderens navn.
@@ -26,7 +26,9 @@ Pladsholdere defineres ved hjælp af dobbelte "tuborgklammer" (akkolader), såle
 **Tip** tuborgklammer findes på talknapperne 7 og 0.
 Man skal altså trykke Ctrl+Alt+7 eller Ctrl+Alt+0.
 
-**Tip** undgå at bruge mellemrum og specialtegn i pladsholdernavne. Bindestreg er fint.
+**Vigtigt** brug ikke mellemrum, bindestreg eller andre specialtegn i pladsholdernavne.
+Brug understreg i stedet, for eksempel `borger_navn`. Æ, ø og å er fint.
+En bindestreg bliver læst som et minus, og så kan brevet ikke flettes.
 
 ## Hvis-klausuler
 
@@ -36,12 +38,12 @@ brev, hvis en kolonne i ens flettedata har en bestemt værdi. Dette gøres såle
 {% raw %}
 
 ```text
-{%p if vis-brødtekst == "ja" %}
+{%p if vis_brødtekst == "ja" %}
 Dette er en brødtekst.
 {%p endif %}
 ```
 
 {% endraw %}
 
-I dette eksempel vil teksten "Dette er en brødtekst." kun fremgå af brevet, hvis pladsholderen "vis-brødtekst"
+I dette eksempel vil teksten "Dette er en brødtekst." kun fremgå af brevet, hvis pladsholderen "vis_brødtekst"
 har værdien "ja". Hvis ikke vil både klausulen og brødteksten blive fjernet.
